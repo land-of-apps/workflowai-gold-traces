@@ -1,0 +1,37 @@
+# Gold-traces manifest for the API-key routes across two tenants. See the appmap-gold-traces skill.
+schema_version: 2
+
+revisions:
+  base: {sha: cec3b5c1688777dd44680a30178b795dd5c80bc7, committed: "2025-06-23T18:27:58Z", note: main before WorkflowAI/WorkflowAI#548}
+  head: {sha: 23b5db69ae1b5f14830a30ebab65bf2fb82387a0, committed: "2025-06-23T18:29:22Z", note: the merge commit of WorkflowAI/WorkflowAI#548}
+
+commands:
+  framework: pytest
+  runner: poetry run appmap-python pytest api/tests/component/api_keys
+  cwd: .
+  record_env: {}   # MongoDB, ClickHouse and Azurite from docker compose; JOBS_BROKER_URL is memory:// in the component conftest
+
+entries:
+  - feature: api-keys-two-tenants-delete-last-key
+    test_file: api/tests/component/api_keys/api_keys_two_tenants_test.py
+    test_name: test_two_tenants_delete_their_last_api_key
+    appmap_path: files/traces/{base,head}/test_two_tenants_delete_their_last_api_key.appmap.json
+    summary: >-
+      Two tenants each create one key through POST /{tenant}/api/keys and delete it through DELETE.
+      BASE: the second tenant's DELETE reaches delete_api_key_for_organization, $pull leaves api_keys: [],
+      the unique index org_settings_api_key_id_index (partial filter api_keys $exists) already holds the
+      first tenant's null entry, MongoDB E11000, 500. HEAD: 204, both list calls return [].
+  - feature: api-keys-create-after-both-emptied
+    test_file: api/tests/component/api_keys/api_keys_two_tenants_test.py
+    test_name: test_tenant_creates_a_key_again_after_both_tenants_emptied_theirs
+    appmap_path: files/traces/{base,head}/test_tenant_creates_a_key_again_after_both_tenants_emptied_theirs.appmap.json
+    summary: >-
+      Same setup, then the second tenant creates a new key. BASE fails at the same second DELETE. HEAD: the new
+      key is the tenant's only key, the first tenant still has none.
+  - feature: api-keys-delete-single-tenant-baseline
+    test_file: api/tests/component/api_keys/api_keys_test.py
+    test_name: test_delete_api_key
+    appmap_path: files/traces/{base,head}/test_delete_api_key.appmap.json
+    summary: >-
+      The project's own delete test, one tenant. Same calls on both sides, 204 on both. This is the recording
+      that made the changed area look covered.

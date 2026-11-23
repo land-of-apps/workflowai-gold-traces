@@ -1,0 +1,511 @@
+The currently activated Python version 3.10.12 is not supported by the project (>=3.12,<3.13).
+Trying to find and use a compatible version. 
+Using python3 (3.12.14)
+/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_two_tenants_delete_their_last_api_key __________________
+
+int_api_client = <httpx.AsyncClient object at 0x7d5f3fff94c0>
+
+    async def test_two_tenants_delete_their_last_api_key(int_api_client: AsyncClient):
+        other = {"Authorization": f"Bearer {_OTHER_TENANT_JWT}"}
+    
+        first_key = await _create_key(int_api_client, "chiefofstaff.ai")
+        other_key = await _create_key(int_api_client, "notchiefofstaff.ai", other)
+    
+        first_delete = await int_api_client.delete(f"/chiefofstaff.ai/api/keys/{first_key}")
+        assert first_delete.status_code == 204, first_delete.text
+    
+        other_delete = await int_api_client.delete(f"/notchiefofstaff.ai/api/keys/{other_key}", headers=other)
+>       assert other_delete.status_code == 204, other_delete.text
+E       AssertionError: Internal Server Error
+E       assert 500 == 204
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+api/tests/component/api_keys/api_keys_two_tenants_test.py:34: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"message": "Successfully prepared provider", "provider_name": "openai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "azure_openai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "groq", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "google", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "amazon_bedrock", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "mistral_ai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "anthropic", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "google_gemini", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "fireworks", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "xai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "openai_image", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "google_vertex_imagen", "index": 0}
+{"message": "Redis client is not available"}
+------------------------------ Captured log setup ------------------------------
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+WARNING  core.utils.redis_cache:redis_cache.py:24 Redis client is not available
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9e9-f50d-71ae-91cd-766730f1ada1 POST /chiefofstaff.ai/api/keys?"}
+{"message": "Requested URL tenant does not exist", "tenant": "chiefofstaff.ai"}
+{"message": "<-- POST /chiefofstaff.ai/api/keys 201"}
+{"message": "HTTP Request: POST http://0.0.0.0/chiefofstaff.ai/api/keys \"HTTP/1.1 201 Created\""}
+{"message": "--> 01a0c9e9-f518-7345-eab0-ce66c8f7c2b2 POST /notchiefofstaff.ai/api/keys?"}
+{"message": "Requested URL tenant does not exist", "tenant": "notchiefofstaff.ai"}
+{"message": "<-- POST /notchiefofstaff.ai/api/keys 201"}
+{"message": "HTTP Request: POST http://0.0.0.0/notchiefofstaff.ai/api/keys \"HTTP/1.1 201 Created\""}
+{"message": "--> 01a0c9e9-f520-7221-43f6-a30a2266d359 DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f516-7137-2ad3-5cb070df4412?"}
+{"message": "Requested URL tenant does not exist", "tenant": "chiefofstaff.ai"}
+{"message": "<-- DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f516-7137-2ad3-5cb070df4412 204"}
+{"message": "HTTP Request: DELETE http://0.0.0.0/chiefofstaff.ai/api/keys/01a0c9e9-f516-7137-2ad3-5cb070df4412 \"HTTP/1.1 204 No Content\""}
+{"message": "--> 01a0c9e9-f525-73e4-378c-2475e83434d0 DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f51e-7048-7473-7c39911710f5?"}
+{"message": "Requested URL tenant does not exist", "tenant": "notchiefofstaff.ai"}
+{"message": "<-- DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f51e-7048-7473-7c39911710f5 500"}
+{"message": "Task exception was never retrieved\nfuture: <Task finished name='Task-29' coro=<patch_handle_async_request.<locals>.run_app() done, defined at /home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py:95> exception=DuplicateValueError(\"Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}\")>", "exc_info": "  + Exception Group Traceback (most recent call last):\n  |   File \"/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py\", line 76, in collapse_excgroups\n  
+{"message": "HTTP Request: DELETE http://0.0.0.0/notchiefofstaff.ai/api/keys/01a0c9e9-f51e-7048-7473-7c39911710f5 \"HTTP/1.1 500 Internal Server Error\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9e9-f50d-71ae-91cd-766730f1ada1 POST /chiefofstaff.ai/api/keys?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- POST /chiefofstaff.ai/api/keys 201
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/chiefofstaff.ai/api/keys "HTTP/1.1 201 Created"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f518-7345-eab0-ce66c8f7c2b2 POST /notchiefofstaff.ai/api/keys?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- POST /notchiefofstaff.ai/api/keys 201
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/notchiefofstaff.ai/api/keys "HTTP/1.1 201 Created"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f520-7221-43f6-a30a2266d359 DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f516-7137-2ad3-5cb070df4412?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f516-7137-2ad3-5cb070df4412 204
+INFO     httpx:_client.py:1740 HTTP Request: DELETE http://0.0.0.0/chiefofstaff.ai/api/keys/01a0c9e9-f516-7137-2ad3-5cb070df4412 "HTTP/1.1 204 No Content"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f525-73e4-378c-2475e83434d0 DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f51e-7048-7473-7c39911710f5?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+ERROR    api.main:utils.py:122 <-- DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f51e-7048-7473-7c39911710f5 500
+ERROR    asyncio:base_events.py:1833 Task exception was never retrieved
+future: <Task finished name='Task-29' coro=<patch_handle_async_request.<locals>.run_app() done, defined at /home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py:95> exception=DuplicateValueError("Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}")>
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 174, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 772, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py", line 97, in run_app
+    |     await self.app(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 173, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 175, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 244, in logger_middleware
+    |     raise e
+    |   File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 232, in logger_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 153, in call_next
+    |     raise app_exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 140, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/api/routers/api_keys.py", line 112, in delete_api_key
+    |     deleted = await api_keys_service.delete_key(key_id)
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/api/services/api_keys.py", line 61, in delete_key
+    |     return await self.storage.delete_api_key_for_organization(key_id)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/mongo_organizations.py", line 293, in delete_api_key_for_organization
+    |     result = await self._update_one(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 143, in _update_one
+    |     with self._wrap_errors():
+    |          ^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 45, in _wrap_errors
+    |     raise DuplicateValueError(str(e))
+    | core.domain.errors.DuplicateValueError: Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py", line 97, in run_app
+    await self.app(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 173, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 175, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 244, in logger_middleware
+    raise e
+  File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 232, in logger_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 153, in call_next
+    raise app_exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 140, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/api/routers/api_keys.py", line 112, in delete_api_key
+    deleted = await api_keys_service.delete_key(key_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/api/services/api_keys.py", line 61, in delete_key
+    return await self.storage.delete_api_key_for_organization(key_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/mongo_organizations.py", line 293, in delete_api_key_for_organization
+    result = await self._update_one(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 143, in _update_one
+    with self._wrap_errors():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 45, in _wrap_errors
+    raise DuplicateValueError(str(e))
+core.domain.errors.DuplicateValueError: Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}
+INFO     httpx:_client.py:1740 HTTP Request: DELETE http://0.0.0.0/notchiefofstaff.ai/api/keys/01a0c9e9-f51e-7048-7473-7c39911710f5 "HTTP/1.1 500 Internal Server Error"
+--------------------------- Captured stderr teardown ---------------------------
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+---------------------------- Captured log teardown -----------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+______ test_tenant_creates_a_key_again_after_both_tenants_emptied_theirs _______
+
+int_api_client = <httpx.AsyncClient object at 0x7d5f3fe2d970>
+
+    async def test_tenant_creates_a_key_again_after_both_tenants_emptied_theirs(int_api_client: AsyncClient):
+        other = {"Authorization": f"Bearer {_OTHER_TENANT_JWT}"}
+    
+        first_key = await _create_key(int_api_client, "chiefofstaff.ai")
+        other_key = await _create_key(int_api_client, "notchiefofstaff.ai", other)
+        await int_api_client.delete(f"/chiefofstaff.ai/api/keys/{first_key}")
+        await int_api_client.delete(f"/notchiefofstaff.ai/api/keys/{other_key}", headers=other)
+    
+        new_key = await _create_key(int_api_client, "notchiefofstaff.ai", other)
+>       assert await _list_keys(int_api_client, "notchiefofstaff.ai", other) == [new_key]
+E       AssertionError: assert ['01a0c9e9-f5...0530ebcee3da'] == ['01a0c9e9-f5...0530ebcee3da']
+E         
+E         At index 0 diff: '01a0c9e9-f5cc-701a-bfb6-bb84f9dfcd49' != '01a0c9e9-f5e5-7200-2bae-0530ebcee3da'
+E         Left contains one more item: '01a0c9e9-f5e5-7200-2bae-0530ebcee3da'
+E         Use -v to get more diff
+
+api/tests/component/api_keys/api_keys_two_tenants_test.py:49: AssertionError
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9e9-f5be-72c3-f295-b22fde884b7f POST /chiefofstaff.ai/api/keys?"}
+{"message": "Requested URL tenant does not exist", "tenant": "chiefofstaff.ai"}
+{"message": "<-- POST /chiefofstaff.ai/api/keys 201"}
+{"message": "HTTP Request: POST http://0.0.0.0/chiefofstaff.ai/api/keys \"HTTP/1.1 201 Created\""}
+{"message": "--> 01a0c9e9-f5c6-71d8-01c0-2cfad972b1ef POST /notchiefofstaff.ai/api/keys?"}
+{"message": "Requested URL tenant does not exist", "tenant": "notchiefofstaff.ai"}
+{"message": "<-- POST /notchiefofstaff.ai/api/keys 201"}
+{"message": "HTTP Request: POST http://0.0.0.0/notchiefofstaff.ai/api/keys \"HTTP/1.1 201 Created\""}
+{"message": "--> 01a0c9e9-f5cf-702c-ab73-411e092e442f DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f5c4-71c5-deca-2e58af5efc79?"}
+{"message": "Requested URL tenant does not exist", "tenant": "chiefofstaff.ai"}
+{"message": "<-- DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f5c4-71c5-deca-2e58af5efc79 204"}
+{"message": "HTTP Request: DELETE http://0.0.0.0/chiefofstaff.ai/api/keys/01a0c9e9-f5c4-71c5-deca-2e58af5efc79 \"HTTP/1.1 204 No Content\""}
+{"message": "--> 01a0c9e9-f5d5-7114-1c8d-5e0bb723fd2d DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f5cc-701a-bfb6-bb84f9dfcd49?"}
+{"message": "Requested URL tenant does not exist", "tenant": "notchiefofstaff.ai"}
+{"message": "<-- DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f5cc-701a-bfb6-bb84f9dfcd49 500"}
+{"message": "Task exception was never retrieved\nfuture: <Task finished name='Task-64' coro=<patch_handle_async_request.<locals>.run_app() done, defined at /home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py:95> exception=DuplicateValueError(\"Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}\")>", "exc_info": "  + Exception Group Traceback (most recent call last):\n  |   File \"/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py\", line 76, in collapse_excgroups\n  
+{"message": "HTTP Request: DELETE http://0.0.0.0/notchiefofstaff.ai/api/keys/01a0c9e9-f5cc-701a-bfb6-bb84f9dfcd49 \"HTTP/1.1 500 Internal Server Error\""}
+{"message": "--> 01a0c9e9-f5e0-7005-6f89-2738c5e3d8f1 POST /notchiefofstaff.ai/api/keys?"}
+{"message": "Requested URL tenant does not exist", "tenant": "notchiefofstaff.ai"}
+{"message": "<-- POST /notchiefofstaff.ai/api/keys 201"}
+{"message": "HTTP Request: POST http://0.0.0.0/notchiefofstaff.ai/api/keys \"HTTP/1.1 201 Created\""}
+{"message": "--> 01a0c9e9-f5e7-72c4-f1b1-bdc58e6281d0 GET /notchiefofstaff.ai/api/keys?"}
+{"message": "Requested URL tenant does not exist", "tenant": "notchiefofstaff.ai"}
+{"message": "<-- GET /notchiefofstaff.ai/api/keys 200"}
+{"message": "HTTP Request: GET http://0.0.0.0/notchiefofstaff.ai/api/keys \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9e9-f5be-72c3-f295-b22fde884b7f POST /chiefofstaff.ai/api/keys?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- POST /chiefofstaff.ai/api/keys 201
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/chiefofstaff.ai/api/keys "HTTP/1.1 201 Created"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f5c6-71d8-01c0-2cfad972b1ef POST /notchiefofstaff.ai/api/keys?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- POST /notchiefofstaff.ai/api/keys 201
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/notchiefofstaff.ai/api/keys "HTTP/1.1 201 Created"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f5cf-702c-ab73-411e092e442f DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f5c4-71c5-deca-2e58af5efc79?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- DELETE /chiefofstaff.ai/api/keys/01a0c9e9-f5c4-71c5-deca-2e58af5efc79 204
+INFO     httpx:_client.py:1740 HTTP Request: DELETE http://0.0.0.0/chiefofstaff.ai/api/keys/01a0c9e9-f5c4-71c5-deca-2e58af5efc79 "HTTP/1.1 204 No Content"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f5d5-7114-1c8d-5e0bb723fd2d DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f5cc-701a-bfb6-bb84f9dfcd49?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+ERROR    api.main:utils.py:122 <-- DELETE /notchiefofstaff.ai/api/keys/01a0c9e9-f5cc-701a-bfb6-bb84f9dfcd49 500
+ERROR    asyncio:base_events.py:1833 Task exception was never retrieved
+future: <Task finished name='Task-64' coro=<patch_handle_async_request.<locals>.run_app() done, defined at /home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py:95> exception=DuplicateValueError("Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}")>
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+  |     yield
+  |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 174, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 772, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py", line 97, in run_app
+    |     await self.app(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 173, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |                                    ^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 175, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 244, in logger_middleware
+    |     raise e
+    |   File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 232, in logger_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 153, in call_next
+    |     raise app_exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 140, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 714, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 734, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/api/routers/api_keys.py", line 112, in delete_api_key
+    |     deleted = await api_keys_service.delete_key(key_id)
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/api/services/api_keys.py", line 61, in delete_key
+    |     return await self.storage.delete_api_key_for_organization(key_id)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/mongo_organizations.py", line 293, in delete_api_key_for_organization
+    |     result = await self._update_one(
+    |              ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 143, in _update_one
+    |     with self._wrap_errors():
+    |          ^^^^^^^^^^^^^^^^^^^
+    |   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 45, in _wrap_errors
+    |     raise DuplicateValueError(str(e))
+    | core.domain.errors.DuplicateValueError: Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/work/wai-548-base/api/tests/asgi_transport.py", line 97, in run_app
+    await self.app(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 173, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+                                   ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_utils.py", line 82, in collapse_excgroups
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 175, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 244, in logger_middleware
+    raise e
+  File "/home/ubuntu/work/wai-548-base/api/api/main.py", line 232, in logger_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 153, in call_next
+    raise app_exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/base.py", line 140, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 714, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 734, in app
+    await route.handle(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+    await self.app(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 301, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-NG11-9mK-py3.12/lib/python3.12/site-packages/fastapi/routing.py", line 212, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/api/routers/api_keys.py", line 112, in delete_api_key
+    deleted = await api_keys_service.delete_key(key_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/api/services/api_keys.py", line 61, in delete_key
+    return await self.storage.delete_api_key_for_organization(key_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/mongo_organizations.py", line 293, in delete_api_key_for_organization
+    result = await self._update_one(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 143, in _update_one
+    with self._wrap_errors():
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/ubuntu/work/wai-548-base/api/core/storage/mongo/partials/base_partial_storage.py", line 45, in _wrap_errors
+    raise DuplicateValueError(str(e))
+core.domain.errors.DuplicateValueError: Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }, full error: {'index': 0, 'code': 11000, 'errmsg': 'Plan executor error during update :: caused by :: E11000 duplicate key error collection: workflowai_int_test.org_settings index: org_settings_api_key_id_index dup key: { api_keys.id: null }', 'keyPattern': {'api_keys.id': 1}, 'keyValue': {'api_keys.id': None}}
+INFO     httpx:_client.py:1740 HTTP Request: DELETE http://0.0.0.0/notchiefofstaff.ai/api/keys/01a0c9e9-f5cc-701a-bfb6-bb84f9dfcd49 "HTTP/1.1 500 Internal Server Error"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f5e0-7005-6f89-2738c5e3d8f1 POST /notchiefofstaff.ai/api/keys?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- POST /notchiefofstaff.ai/api/keys 201
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/notchiefofstaff.ai/api/keys "HTTP/1.1 201 Created"
+INFO     api.main:utils.py:69 --> 01a0c9e9-f5e7-72c4-f1b1-bdc58e6281d0 GET /notchiefofstaff.ai/api/keys?
+WARNING  api.dependencies.security:security.py:200 Requested URL tenant does not exist
+INFO     api.main:utils.py:122 <-- GET /notchiefofstaff.ai/api/keys 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://0.0.0.0/notchiefofstaff.ai/api/keys "HTTP/1.1 200 OK"
+--------------------------- Captured stderr teardown ---------------------------
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+{"message": "Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7d5fb046f800>"}
+{"message": "Unclosed connector\nconnections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x7d5fb04894f0>, 6236.68135406)]']\nconnector: <aiohttp.connector.TCPConnector object at 0x7d5fb046ff80>"}
+---------------------------- Captured log teardown -----------------------------
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+ERROR    asyncio:base_events.py:1833 Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7d5fb046f800>
+ERROR    asyncio:base_events.py:1833 Unclosed connector
+connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x7d5fb04894f0>, 6236.68135406)]']
+connector: <aiohttp.connector.TCPConnector object at 0x7d5fb046ff80>
+=========================== short test summary info ============================
+FAILED api/tests/component/api_keys/api_keys_two_tenants_test.py::test_two_tenants_delete_their_last_api_key
+FAILED api/tests/component/api_keys/api_keys_two_tenants_test.py::test_tenant_creates_a_key_again_after_both_tenants_emptied_theirs
+2 failed in 8.65s

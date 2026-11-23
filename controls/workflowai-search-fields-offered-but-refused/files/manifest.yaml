@@ -1,0 +1,39 @@
+# Gold-traces manifest for run search by metadata keys that are not identifiers. See the appmap-gold-traces skill.
+schema_version: 2
+
+revisions:
+  base: {sha: 9c649a266a72efaea12e507922e1f14a85f0628e, committed: "2025-06-25T19:53:51Z", note: main before WorkflowAI/WorkflowAI#585}
+  head: {sha: 0ab1d782246e1556fa34d6038b8579e28b8819ee, committed: "2025-06-25T20:56:33Z", note: the merge commit of WorkflowAI/WorkflowAI#585}
+
+commands:
+  framework: pytest
+  runner: poetry run appmap-python pytest api/tests/component/search
+  cwd: .
+  record_env: {APPMAP_DISPLAY_PARAMS: "true"}   # so the ClickHouse query text and the SearchQuery in to_clause are in the trace
+
+entries:
+  - feature: search-fields-offer-unusual-keys
+    test_file: api/tests/component/search/search_runs_unusual_metadata_keys_test.py
+    test_name: test_search_fields_offer_the_unusual_keys
+    appmap_path: files/traces/{base,head}/test_search_fields_offer_the_unusual_keys.appmap.json
+    summary: >-
+      GET /v1/_/agents/greet/schemas/1/runs/search/fields with a run whose metadata keys are user-agent,
+      "a key with a space", "it's a key" and "back\slash". Both sides list all four as metadata.<key> fields.
+  - feature: search-by-offered-unusual-key
+    test_file: api/tests/component/search/search_runs_unusual_metadata_keys_test.py
+    test_name: test_search_by_an_offered_metadata_key
+    appmap_path: files/traces/{base,head}/test_search_by_an_offered_metadata_key_*.appmap.json
+    summary: >-
+      POST /v1/_/agents/greet/runs/search with field_name metadata.<key> for each of the four keys. BASE:
+      ClickhouseRun.to_clause raises BadRequestError from validate_keypath, 400, no query sent. HEAD: the key is
+      quoted into metadata['...'] with single quotes doubled, one item and count 1.
+  - feature: runs-search-baseline
+    test_file: api/tests/component/search/search_runs_v1_test.py
+    test_name: test_return_all_runs
+    appmap_path: files/traces/{base,head}/test_return_all_runs.appmap.json
+    summary: The project's own test, identifier keys only, passes on both sides.
+  - feature: search-fields-baseline
+    test_file: api/tests/component/search/search_runs_v1_test.py
+    test_name: test_search_fields_suggestions
+    appmap_path: files/traces/{base,head}/test_search_fields_suggestions.appmap.json
+    summary: The project's own fields test, identifier keys only, passes on both sides.

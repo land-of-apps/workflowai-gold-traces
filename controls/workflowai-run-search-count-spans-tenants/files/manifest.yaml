@@ -1,0 +1,35 @@
+# Gold-traces manifest for the run search route across two tenants. See the appmap-gold-traces skill.
+schema_version: 2
+
+revisions:
+  base: {sha: 62d2dc2faeca42e0e71f765431e6459b25705e9e, committed: "2025-08-08T08:27:25Z", note: main before WorkflowAI/WorkflowAI#696}
+  head: {sha: 2c8981522b1f7516553a83c920f318117ab9c05d, committed: "2025-09-01T08:56:52Z", note: the merge commit of WorkflowAI/WorkflowAI#696}
+
+commands:
+  framework: pytest
+  runner: poetry run appmap-python pytest api/tests/component/search
+  cwd: .
+  record_env: {APPMAP_DISPLAY_PARAMS: "true"}   # so the ClickHouse query text and parameters are in the trace
+
+entries:
+  - feature: runs-search-count-two-tenants
+    test_file: api/tests/component/search/search_runs_count_two_tenants_test.py
+    test_name: test_search_count_matches_the_callers_runs
+    appmap_path: files/traces/{base,head}/test_search_count_matches_the_callers_runs.appmap.json
+    summary: >-
+      Five runs for tenant 1 and one run for tenant 2 share task uid 1. POST /v1/_/agents/greet/runs/search
+      as tenant 1. BASE: the items query carries tenant_uid = 1 AND task_uid = 1 (5 rows) but the COUNT()
+      query carries task_uid = 1 only, count 6. HEAD: both queries carry tenant_uid, count 5.
+  - feature: runs-search-count-two-tenants-filtered
+    test_file: api/tests/component/search/search_runs_count_two_tenants_test.py
+    test_name: test_filtered_search_count_matches_the_callers_runs
+    appmap_path: files/traces/{base,head}/test_filtered_search_count_matches_the_callers_runs.appmap.json
+    summary: >-
+      Same data, status is success. BASE: 4 items, count 5. HEAD: 4 and 4.
+  - feature: runs-search-baseline
+    test_file: api/tests/component/search/search_runs_v1_test.py
+    test_name: test_return_all_runs
+    appmap_path: files/traces/{base,head}/test_return_all_runs.appmap.json
+    summary: >-
+      The project's own test, one tenant. The COUNT() query already differs between the sides (task_uid only
+      on BASE, tenant_uid AND task_uid on HEAD) but with one tenant the numbers agree, so the test passes on both.

@@ -1,0 +1,10 @@
+name: workflowai-api
+appmap_dir: tmp/appmap
+language: python
+packages:
+  - path: api.routers
+  - path: api.services
+  - path: core.storage.mongo
+  - path: core.domain.errors
+  - path: pymongo.asynchronous.collection
+    shallow: true

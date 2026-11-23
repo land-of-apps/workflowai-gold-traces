@@ -1,0 +1,32 @@
+== test_delete_api_key.appmap.json  status=succeeded  commit=cec3b5c16
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+api.routers.api_keys.create_api_key(api_keys_service, user, key_create)
+    core.storage.mongo.partials.mongo_organizations.MongoOrganizationStorage.create_api_key_for_organization(name, hashed_key, partial_key, created_by)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._update_one(filter, update, upsert, array_filters, throw_on_not_found, hint)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+api.routers.api_keys.delete_api_key(key_id, api_keys_service, user)
+    core.storage.mongo.partials.mongo_organizations.MongoOrganizationStorage.delete_api_key_for_organization(key_id)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._update_one(filter, update, upsert, array_filters, throw_on_not_found, hint)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+api.routers.api_keys.list_api_keys(api_keys_service)
+    core.storage.mongo.partials.mongo_organizations.MongoOrganizationStorage.get_api_keys_for_organization()
+
+== test_two_tenants_delete_their_last_api_key.appmap.json  status=failed  commit=cec3b5c16
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+api.routers.api_keys.create_api_key(api_keys_service, user, key_create)
+    core.storage.mongo.partials.mongo_organizations.MongoOrganizationStorage.create_api_key_for_organization(name, hashed_key, partial_key, created_by)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._update_one(filter, update, upsert, array_filters, throw_on_not_found, hint)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+    core.storage.mongo.partials.mongo_organizations.MongoOrganizationStorage.create_api_key_for_organization(name, hashed_key, partial_key, created_by)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._update_one(filter, update, upsert, array_filters, throw_on_not_found, hint)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+api.routers.api_keys.delete_api_key(key_id, api_keys_service, user)
+    core.storage.mongo.partials.mongo_organizations.MongoOrganizationStorage.delete_api_key_for_organization(key_id)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._update_one(filter, update, upsert, array_filters, throw_on_not_found, hint)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+    core.storage.mongo.partials.mongo_organizations.MongoOrganizationStorage.delete_api_key_for_organization(key_id)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._update_one(filter, update, upsert, array_filters, throw_on_not_found, hint)
+    core.storage.mongo.partials.base_partial_storage.PartialStorage._wrap_errors()
+  test_failure: AssertionError: Internal Server Error | assert 500 == 204
+

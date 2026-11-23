@@ -1,0 +1,38 @@
+== test_filtered_search_count_matches_the_callers_runs.appmap.json  status=failed  commit=62d2dc2fa
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+    ClickhouseClient._runs
+        query: SELECT <columns> FROM runs WHERE tenant_uid = {v0:UInt32} AND task_uid = {v1:UInt32} AND empty(error_payload) ORDER BY tenant_uid DESC, created_at_date DESC, task_uid DESC, run_uuid DESC LIMIT 1 BY conversation_id LIMIT 20
+        parameters: {'v0': 1, 'v1': 1}  settings: None
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+        query: SELECT COUNT() FROM runs WHERE task_uid = {v0:UInt32} AND empty(error_payload)
+        parameters: {'v0': 1}  settings: None
+  test_failure: AssertionError: 5 | assert 5 == 4
+
+== test_return_all_runs.appmap.json  status=succeeded  commit=62d2dc2fa
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+    ClickhouseClient._runs
+        query: SELECT <columns> FROM runs WHERE tenant_uid = {v0:UInt32} AND task_uid = {v1:UInt32} ORDER BY tenant_uid DESC, created_at_date DESC, task_uid DESC, run_uuid DESC LIMIT 1 BY conversation_id LIMIT 20
+        parameters: {'v0': 1, 'v1': 1}  settings: None
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+        query: SELECT COUNT() FROM runs WHERE task_uid = {v0:UInt32}
+        parameters: {'v0': 1}  settings: None
+
+== test_search_count_matches_the_callers_runs.appmap.json  status=failed  commit=62d2dc2fa
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+    ClickhouseClient._runs
+        query: SELECT <columns> FROM runs WHERE tenant_uid = {v0:UInt32} AND task_uid = {v1:UInt32} ORDER BY tenant_uid DESC, created_at_date DESC, task_uid DESC, run_uuid DESC LIMIT 1 BY conversation_id LIMIT 20
+        parameters: {'v0': 1, 'v1': 1}  settings: None
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+        query: SELECT COUNT() FROM runs WHERE task_uid = {v0:UInt32}
+        parameters: {'v0': 1}  settings: None
+  test_failure: AssertionError: 6 | assert 6 == 5
+

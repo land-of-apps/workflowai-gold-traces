@@ -1,0 +1,8 @@
+{"message": "--> 01a0c9e9-6007-7145-fe3d-088e8ca1f90b GET /openapi.json?"}
+{"message": "<-- GET /openapi.json 200"}
+{"message": "--> 01a0c9e9-60a2-7299-f2eb-ec375f665a83 GET /chiefofstaff.ai/api/keys?"}
+{"message": "Requested URL tenant does not exist", "tenant": "chiefofstaff.ai"}
+{"message": "<-- GET /chiefofstaff.ai/api/keys 200"}
+{"message": "StreamableHTTP session manager shutting down"}
+GET /openapi.json 200
+GET /chiefofstaff.ai/api/keys 200 b'[]'

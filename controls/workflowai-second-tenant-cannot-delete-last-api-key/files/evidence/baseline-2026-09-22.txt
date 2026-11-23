@@ -1,0 +1,7 @@
+Ordinary baseline, api/tests/component/api_keys under appmap-python (12 tests incl. the 2 probe tests):
+BASE cec3b5c1: 2 failed, 10 passed in 9.96s
+HEAD 23b5db69: 12 passed in 9.36s
+Step 0 project-owned tests, BASE, no agent: poetry run pytest api/tests/component/api_keys -x -q -> 10 passed, 17 warnings in 9.51s
+Changed-symbol coverage: FixAPIKeyIdIndexMigration.apply appears in 0 of 12 HEAD recordings (migrations run in the
+session fixture before any test recording starts). delete_api_key_for_organization appears in test_delete_api_key
+(one tenant) on both sides with no drift; the two-tenant scenario is only in the probe.

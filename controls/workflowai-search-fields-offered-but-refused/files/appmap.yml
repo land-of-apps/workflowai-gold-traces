@@ -1,0 +1,8 @@
+name: workflowai-api
+appmap_dir: tmp/appmap
+language: python
+packages:
+  - path: api.routers
+  - path: api.services
+  - path: core.storage.clickhouse
+  - path: core.domain.errors

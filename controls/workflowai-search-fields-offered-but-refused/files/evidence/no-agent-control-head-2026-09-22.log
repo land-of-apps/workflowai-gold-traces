@@ -1,0 +1,9 @@
+The currently activated Python version 3.10.12 is not supported by the project (>=3.12,<3.13).
+Trying to find and use a compatible version. 
+Using python3 (3.12.14)
+/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-PUirqNCX-py3.12/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.....                                                                    [100%]
+5 passed in 8.51s

@@ -1,0 +1,480 @@
+/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-t7pR-bxg-py3.12/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+______________ test_search_by_an_offered_metadata_key[user-agent] ______________
+
+test_client = <tests.component.common.IntegrationTestClient object at 0x7ee1412fe840>
+runs_with_unusual_keys = '01a0c9f9-d13b-728a-bd73-2a16c04f3bc8'
+key = 'user-agent'
+
+    @pytest.mark.no_truncate
+    @pytest.mark.parametrize("key", UNUSUAL_KEYS)
+    async def test_search_by_an_offered_metadata_key(
+        test_client: IntegrationTestClient,
+        runs_with_unusual_keys: str,
+        key: str,
+    ):
+>       response = await test_client.post(
+            "/v1/_/agents/greet/runs/search",
+            json={"field_queries": [{"field_name": f"metadata.{key}", "operator": "is", "values": [MARKER], "type": "string"}]},
+        )
+
+api/tests/component/search/search_runs_unusual_metadata_keys_test.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+api/tests/component/common.py:1206: in post
+    return result_or_raise(await self.int_api_client.post(url, json=json, **kwargs))
+api/tests/component/common.py:359: in result_or_raise
+    raise e
+api/tests/component/common.py:356: in result_or_raise
+    res.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [400 Bad Request]>
+
+    def raise_for_status(self) -> Response:
+        """
+        Raise the `HTTPStatusError` if one occurred.
+        """
+        request = self._request
+        if request is None:
+            raise RuntimeError(
+                "Cannot call `raise_for_status` as the request "
+                "instance has not been set on this response."
+            )
+    
+        if self.is_success:
+            return self
+    
+        if self.has_redirect_location:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "Redirect location: '{0.headers[location]}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+        else:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+    
+        status_class = self.status_code // 100
+        error_types = {
+            1: "Informational response",
+            3: "Redirect response",
+            4: "Client error",
+            5: "Server error",
+        }
+        error_type = error_types.get(status_class, "Invalid status code")
+        message = message.format(self, error_type=error_type)
+>       raise HTTPStatusError(message, request=request, response=self)
+E       httpx.HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search'
+E       For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+../../.cache/pypoetry/virtualenvs/workflowai-api-t7pR-bxg-py3.12/lib/python3.12/site-packages/httpx/_models.py:829: HTTPStatusError
+---------------------------- Captured stderr setup -----------------------------
+{"message": "--> 01a0c9f9-edf9-7027-4c93-6f96eeb29a71 GET /_/organization/settings?"}
+{"message": "<-- GET /_/organization/settings 200"}
+{"message": "HTTP Request: GET http://0.0.0.0/_/organization/settings \"HTTP/1.1 200 OK\""}
+{"message": "--> 01a0c9f9-ee03-70e8-06b2-45ca798ca72f POST /_/agents?"}
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:278: DeprecationWarning: Use streamline_schema instead
+  input_schema = normalize_input_json_schema(self.input_schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/core/utils/schema_sanitation.py:154: DeprecationWarning: Use streamline_schema instead
+  schema = _add_missing_defs(schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:279: DeprecationWarning: Use streamline_schema instead
+  output_schema = normalize_output_json_schema(self.output_schema)  # pyright: ignore[reportDeprecated]
+{"message": "Task with id already exists. Adding a schema from POST /tasks is deprecated", "task_id": "greet", "request": {"input_schema": {"type": "object", "properties": {"name": {"type": "string"}}}, "output_schema": {"type": "object", "properties": {"greeting": {"type": "string"}}}, "chat_messages": null, "create_first_iteration": false, "skip_generation": true, "name": "Greet", "task_id": null}}
+{"message": "Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: d5c5f230c96e46c5a53e8c31722a028b"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 03205aafb9504c8c9f0ef817a5c752f1"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 26fb491bc86b4ca5a1b168baea930aa6"}
+{"message": "<-- POST /_/agents 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/_/agents \"HTTP/1.1 200 OK\""}
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+{"message": "Organization not found, skipping credit addition"}
+------------------------------ Captured log setup ------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-edf9-7027-4c93-6f96eeb29a71 GET /_/organization/settings?
+INFO     api.main:utils.py:122 <-- GET /_/organization/settings 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://0.0.0.0/_/organization/settings "HTTP/1.1 200 OK"
+INFO     api.main:utils.py:69 --> 01a0c9f9-ee03-70e8-06b2-45ca798ca72f POST /_/agents?
+WARNING  api.routers.tasks:tasks.py:310 Task with id already exists. Adding a schema from POST /tasks is deprecated
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: d5c5f230c96e46c5a53e8c31722a028b
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 03205aafb9504c8c9f0ef817a5c752f1
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 26fb491bc86b4ca5a1b168baea930aa6
+INFO     api.main:utils.py:122 <-- POST /_/agents 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/_/agents "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+INFO     api.jobs.task_schema_created_jobs:task_schema_created_jobs.py:25 Organization not found, skipping credit addition
+----------------------------- Captured stdout call -----------------------------
+{"error":{"message":"Bad request","status_code":400,"code":"bad_request"}}
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9f9-ee21-721a-3159-af4b6b6d63c7 POST /v1/_/agents/greet/runs/search?"}
+{"message": "<-- POST /v1/_/agents/greet/runs/search 400"}
+{"message": "HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search \"HTTP/1.1 400 Bad Request\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-ee21-721a-3159-af4b6b6d63c7 POST /v1/_/agents/greet/runs/search?
+INFO     api.main:utils.py:122 <-- POST /v1/_/agents/greet/runs/search 400
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search "HTTP/1.1 400 Bad Request"
+--------------------------- Captured stderr teardown ---------------------------
+/home/ubuntu/work/wai-585-base/api/conftest.py:636: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.1.
+  await client.close()
+__________ test_search_by_an_offered_metadata_key[a key with a space] __________
+
+test_client = <tests.component.common.IntegrationTestClient object at 0x7ee141161970>
+runs_with_unusual_keys = '01a0c9f9-d13b-728a-bd73-2a16c04f3bc8'
+key = 'a key with a space'
+
+    @pytest.mark.no_truncate
+    @pytest.mark.parametrize("key", UNUSUAL_KEYS)
+    async def test_search_by_an_offered_metadata_key(
+        test_client: IntegrationTestClient,
+        runs_with_unusual_keys: str,
+        key: str,
+    ):
+>       response = await test_client.post(
+            "/v1/_/agents/greet/runs/search",
+            json={"field_queries": [{"field_name": f"metadata.{key}", "operator": "is", "values": [MARKER], "type": "string"}]},
+        )
+
+api/tests/component/search/search_runs_unusual_metadata_keys_test.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+api/tests/component/common.py:1206: in post
+    return result_or_raise(await self.int_api_client.post(url, json=json, **kwargs))
+api/tests/component/common.py:359: in result_or_raise
+    raise e
+api/tests/component/common.py:356: in result_or_raise
+    res.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [400 Bad Request]>
+
+    def raise_for_status(self) -> Response:
+        """
+        Raise the `HTTPStatusError` if one occurred.
+        """
+        request = self._request
+        if request is None:
+            raise RuntimeError(
+                "Cannot call `raise_for_status` as the request "
+                "instance has not been set on this response."
+            )
+    
+        if self.is_success:
+            return self
+    
+        if self.has_redirect_location:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "Redirect location: '{0.headers[location]}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+        else:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+    
+        status_class = self.status_code // 100
+        error_types = {
+            1: "Informational response",
+            3: "Redirect response",
+            4: "Client error",
+            5: "Server error",
+        }
+        error_type = error_types.get(status_class, "Invalid status code")
+        message = message.format(self, error_type=error_type)
+>       raise HTTPStatusError(message, request=request, response=self)
+E       httpx.HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search'
+E       For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+../../.cache/pypoetry/virtualenvs/workflowai-api-t7pR-bxg-py3.12/lib/python3.12/site-packages/httpx/_models.py:829: HTTPStatusError
+---------------------------- Captured stderr setup -----------------------------
+{"message": "--> 01a0c9f9-ee9c-70b5-10b2-1355d3c4b904 GET /_/organization/settings?"}
+{"message": "<-- GET /_/organization/settings 200"}
+{"message": "HTTP Request: GET http://0.0.0.0/_/organization/settings \"HTTP/1.1 200 OK\""}
+{"message": "--> 01a0c9f9-eea4-733d-8d4d-6cf2f7b08b5e POST /_/agents?"}
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:278: DeprecationWarning: Use streamline_schema instead
+  input_schema = normalize_input_json_schema(self.input_schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/core/utils/schema_sanitation.py:154: DeprecationWarning: Use streamline_schema instead
+  schema = _add_missing_defs(schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:279: DeprecationWarning: Use streamline_schema instead
+  output_schema = normalize_output_json_schema(self.output_schema)  # pyright: ignore[reportDeprecated]
+{"message": "Task with id already exists. Adding a schema from POST /tasks is deprecated", "task_id": "greet", "request": {"input_schema": {"type": "object", "properties": {"name": {"type": "string"}}}, "output_schema": {"type": "object", "properties": {"greeting": {"type": "string"}}}, "chat_messages": null, "create_first_iteration": false, "skip_generation": true, "name": "Greet", "task_id": null}}
+{"message": "Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: cfbecf08d9f0472eb919d9052adbcab6"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 83d4108c279047f98fe68f04bb54892a"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 793b4b0584c249c7b298c63c94808da6"}
+{"message": "<-- POST /_/agents 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/_/agents \"HTTP/1.1 200 OK\""}
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+{"message": "Organization not found, skipping credit addition"}
+------------------------------ Captured log setup ------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-ee9c-70b5-10b2-1355d3c4b904 GET /_/organization/settings?
+INFO     api.main:utils.py:122 <-- GET /_/organization/settings 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://0.0.0.0/_/organization/settings "HTTP/1.1 200 OK"
+INFO     api.main:utils.py:69 --> 01a0c9f9-eea4-733d-8d4d-6cf2f7b08b5e POST /_/agents?
+WARNING  api.routers.tasks:tasks.py:310 Task with id already exists. Adding a schema from POST /tasks is deprecated
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: cfbecf08d9f0472eb919d9052adbcab6
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 83d4108c279047f98fe68f04bb54892a
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 793b4b0584c249c7b298c63c94808da6
+INFO     api.main:utils.py:122 <-- POST /_/agents 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/_/agents "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+INFO     api.jobs.task_schema_created_jobs:task_schema_created_jobs.py:25 Organization not found, skipping credit addition
+----------------------------- Captured stdout call -----------------------------
+{"error":{"message":"Bad request","status_code":400,"code":"bad_request"}}
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9f9-eebf-70a7-68ff-5ae7fa460f7b POST /v1/_/agents/greet/runs/search?"}
+{"message": "<-- POST /v1/_/agents/greet/runs/search 400"}
+{"message": "HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search \"HTTP/1.1 400 Bad Request\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-eebf-70a7-68ff-5ae7fa460f7b POST /v1/_/agents/greet/runs/search?
+INFO     api.main:utils.py:122 <-- POST /v1/_/agents/greet/runs/search 400
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search "HTTP/1.1 400 Bad Request"
+--------------------------- Captured stderr teardown ---------------------------
+/home/ubuntu/work/wai-585-base/api/conftest.py:636: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.1.
+  await client.close()
+______________ test_search_by_an_offered_metadata_key[it's a key] ______________
+
+test_client = <tests.component.common.IntegrationTestClient object at 0x7ee13afa0ad0>
+runs_with_unusual_keys = '01a0c9f9-d13b-728a-bd73-2a16c04f3bc8'
+key = "it's a key"
+
+    @pytest.mark.no_truncate
+    @pytest.mark.parametrize("key", UNUSUAL_KEYS)
+    async def test_search_by_an_offered_metadata_key(
+        test_client: IntegrationTestClient,
+        runs_with_unusual_keys: str,
+        key: str,
+    ):
+>       response = await test_client.post(
+            "/v1/_/agents/greet/runs/search",
+            json={"field_queries": [{"field_name": f"metadata.{key}", "operator": "is", "values": [MARKER], "type": "string"}]},
+        )
+
+api/tests/component/search/search_runs_unusual_metadata_keys_test.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+api/tests/component/common.py:1206: in post
+    return result_or_raise(await self.int_api_client.post(url, json=json, **kwargs))
+api/tests/component/common.py:359: in result_or_raise
+    raise e
+api/tests/component/common.py:356: in result_or_raise
+    res.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [400 Bad Request]>
+
+    def raise_for_status(self) -> Response:
+        """
+        Raise the `HTTPStatusError` if one occurred.
+        """
+        request = self._request
+        if request is None:
+            raise RuntimeError(
+                "Cannot call `raise_for_status` as the request "
+                "instance has not been set on this response."
+            )
+    
+        if self.is_success:
+            return self
+    
+        if self.has_redirect_location:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "Redirect location: '{0.headers[location]}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+        else:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+    
+        status_class = self.status_code // 100
+        error_types = {
+            1: "Informational response",
+            3: "Redirect response",
+            4: "Client error",
+            5: "Server error",
+        }
+        error_type = error_types.get(status_class, "Invalid status code")
+        message = message.format(self, error_type=error_type)
+>       raise HTTPStatusError(message, request=request, response=self)
+E       httpx.HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search'
+E       For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+../../.cache/pypoetry/virtualenvs/workflowai-api-t7pR-bxg-py3.12/lib/python3.12/site-packages/httpx/_models.py:829: HTTPStatusError
+---------------------------- Captured stderr setup -----------------------------
+{"message": "--> 01a0c9f9-eee5-72a2-ab8d-7c3f78bba8bf GET /_/organization/settings?"}
+{"message": "<-- GET /_/organization/settings 200"}
+{"message": "HTTP Request: GET http://0.0.0.0/_/organization/settings \"HTTP/1.1 200 OK\""}
+{"message": "--> 01a0c9f9-eeec-732a-c1c0-84b0dba913f7 POST /_/agents?"}
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:278: DeprecationWarning: Use streamline_schema instead
+  input_schema = normalize_input_json_schema(self.input_schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/core/utils/schema_sanitation.py:154: DeprecationWarning: Use streamline_schema instead
+  schema = _add_missing_defs(schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:279: DeprecationWarning: Use streamline_schema instead
+  output_schema = normalize_output_json_schema(self.output_schema)  # pyright: ignore[reportDeprecated]
+{"message": "Task with id already exists. Adding a schema from POST /tasks is deprecated", "task_id": "greet", "request": {"input_schema": {"type": "object", "properties": {"name": {"type": "string"}}}, "output_schema": {"type": "object", "properties": {"greeting": {"type": "string"}}}, "chat_messages": null, "create_first_iteration": false, "skip_generation": true, "name": "Greet", "task_id": null}}
+{"message": "Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: bbfcda47bff74197bc66a00884374963"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 544bfca07c4e486c9c85b8f715f90d85"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 93cc2cea30614160ac090ec569021015"}
+{"message": "<-- POST /_/agents 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/_/agents \"HTTP/1.1 200 OK\""}
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+{"message": "Organization not found, skipping credit addition"}
+------------------------------ Captured log setup ------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-eee5-72a2-ab8d-7c3f78bba8bf GET /_/organization/settings?
+INFO     api.main:utils.py:122 <-- GET /_/organization/settings 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://0.0.0.0/_/organization/settings "HTTP/1.1 200 OK"
+INFO     api.main:utils.py:69 --> 01a0c9f9-eeec-732a-c1c0-84b0dba913f7 POST /_/agents?
+WARNING  api.routers.tasks:tasks.py:310 Task with id already exists. Adding a schema from POST /tasks is deprecated
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: bbfcda47bff74197bc66a00884374963
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 544bfca07c4e486c9c85b8f715f90d85
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 93cc2cea30614160ac090ec569021015
+INFO     api.main:utils.py:122 <-- POST /_/agents 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/_/agents "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+INFO     api.jobs.task_schema_created_jobs:task_schema_created_jobs.py:25 Organization not found, skipping credit addition
+----------------------------- Captured stdout call -----------------------------
+{"error":{"message":"Bad request","status_code":400,"code":"bad_request"}}
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9f9-ef05-7288-4b1e-7e5bec26086f POST /v1/_/agents/greet/runs/search?"}
+{"message": "<-- POST /v1/_/agents/greet/runs/search 400"}
+{"message": "HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search \"HTTP/1.1 400 Bad Request\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-ef05-7288-4b1e-7e5bec26086f POST /v1/_/agents/greet/runs/search?
+INFO     api.main:utils.py:122 <-- POST /v1/_/agents/greet/runs/search 400
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search "HTTP/1.1 400 Bad Request"
+--------------------------- Captured stderr teardown ---------------------------
+/home/ubuntu/work/wai-585-base/api/conftest.py:636: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.1.
+  await client.close()
+_____________ test_search_by_an_offered_metadata_key[back\\slash] ______________
+
+test_client = <tests.component.common.IntegrationTestClient object at 0x7ee13af81760>
+runs_with_unusual_keys = '01a0c9f9-d13b-728a-bd73-2a16c04f3bc8'
+key = 'back\\slash'
+
+    @pytest.mark.no_truncate
+    @pytest.mark.parametrize("key", UNUSUAL_KEYS)
+    async def test_search_by_an_offered_metadata_key(
+        test_client: IntegrationTestClient,
+        runs_with_unusual_keys: str,
+        key: str,
+    ):
+>       response = await test_client.post(
+            "/v1/_/agents/greet/runs/search",
+            json={"field_queries": [{"field_name": f"metadata.{key}", "operator": "is", "values": [MARKER], "type": "string"}]},
+        )
+
+api/tests/component/search/search_runs_unusual_metadata_keys_test.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+api/tests/component/common.py:1206: in post
+    return result_or_raise(await self.int_api_client.post(url, json=json, **kwargs))
+api/tests/component/common.py:359: in result_or_raise
+    raise e
+api/tests/component/common.py:356: in result_or_raise
+    res.raise_for_status()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Response [400 Bad Request]>
+
+    def raise_for_status(self) -> Response:
+        """
+        Raise the `HTTPStatusError` if one occurred.
+        """
+        request = self._request
+        if request is None:
+            raise RuntimeError(
+                "Cannot call `raise_for_status` as the request "
+                "instance has not been set on this response."
+            )
+    
+        if self.is_success:
+            return self
+    
+        if self.has_redirect_location:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "Redirect location: '{0.headers[location]}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+        else:
+            message = (
+                "{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\n"
+                "For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}"
+            )
+    
+        status_class = self.status_code // 100
+        error_types = {
+            1: "Informational response",
+            3: "Redirect response",
+            4: "Client error",
+            5: "Server error",
+        }
+        error_type = error_types.get(status_class, "Invalid status code")
+        message = message.format(self, error_type=error_type)
+>       raise HTTPStatusError(message, request=request, response=self)
+E       httpx.HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search'
+E       For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+../../.cache/pypoetry/virtualenvs/workflowai-api-t7pR-bxg-py3.12/lib/python3.12/site-packages/httpx/_models.py:829: HTTPStatusError
+---------------------------- Captured stderr setup -----------------------------
+{"message": "--> 01a0c9f9-ef34-7329-b418-ebb7418a0972 GET /_/organization/settings?"}
+{"message": "<-- GET /_/organization/settings 200"}
+{"message": "HTTP Request: GET http://0.0.0.0/_/organization/settings \"HTTP/1.1 200 OK\""}
+{"message": "--> 01a0c9f9-ef3d-7299-a028-e700e9a561bd POST /_/agents?"}
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:278: DeprecationWarning: Use streamline_schema instead
+  input_schema = normalize_input_json_schema(self.input_schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/core/utils/schema_sanitation.py:154: DeprecationWarning: Use streamline_schema instead
+  schema = _add_missing_defs(schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-585-base/api/api/routers/tasks.py:279: DeprecationWarning: Use streamline_schema instead
+  output_schema = normalize_output_json_schema(self.output_schema)  # pyright: ignore[reportDeprecated]
+{"message": "Task with id already exists. Adding a schema from POST /tasks is deprecated", "task_id": "greet", "request": {"input_schema": {"type": "object", "properties": {"name": {"type": "string"}}}, "output_schema": {"type": "object", "properties": {"greeting": {"type": "string"}}}, "chat_messages": null, "create_first_iteration": false, "skip_generation": true, "name": "Greet", "task_id": null}}
+{"message": "Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: 603859070ac3462ea789542963e38b39"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 4a9f17081e2f42b4970214cd7c005288"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: c9aca784f0104c619f13bbbac95869c3"}
+{"message": "<-- POST /_/agents 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/_/agents \"HTTP/1.1 200 OK\""}
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+{"message": "Organization not found, skipping credit addition"}
+------------------------------ Captured log setup ------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-ef34-7329-b418-ebb7418a0972 GET /_/organization/settings?
+INFO     api.main:utils.py:122 <-- GET /_/organization/settings 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://0.0.0.0/_/organization/settings "HTTP/1.1 200 OK"
+INFO     api.main:utils.py:69 --> 01a0c9f9-ef3d-7299-a028-e700e9a561bd POST /_/agents?
+WARNING  api.routers.tasks:tasks.py:310 Task with id already exists. Adding a schema from POST /tasks is deprecated
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: 603859070ac3462ea789542963e38b39
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: 4a9f17081e2f42b4970214cd7c005288
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: c9aca784f0104c619f13bbbac95869c3
+INFO     api.main:utils.py:122 <-- POST /_/agents 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/_/agents "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+INFO     api.jobs.task_schema_created_jobs:task_schema_created_jobs.py:25 Organization not found, skipping credit addition
+----------------------------- Captured stdout call -----------------------------
+{"error":{"message":"Bad request","status_code":400,"code":"bad_request"}}
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9f9-ef55-7290-a0d9-7b8a67bbf0d4 POST /v1/_/agents/greet/runs/search?"}
+{"message": "<-- POST /v1/_/agents/greet/runs/search 400"}
+{"message": "HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search \"HTTP/1.1 400 Bad Request\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f9-ef55-7290-a0d9-7b8a67bbf0d4 POST /v1/_/agents/greet/runs/search?
+INFO     api.main:utils.py:122 <-- POST /v1/_/agents/greet/runs/search 400
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search "HTTP/1.1 400 Bad Request"
+--------------------------- Captured stderr teardown ---------------------------
+/home/ubuntu/work/wai-585-base/api/conftest.py:636: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.1.
+  await client.close()
+{"message": "Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7ee1ad8c41a0>"}
+{"message": "Unclosed connector\nconnections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x7ee1ad8b8dd0>, 7283.665523395)]']\nconnector: <aiohttp.connector.TCPConnector object at 0x7ee1ad8c4830>"}
+---------------------------- Captured log teardown -----------------------------
+ERROR    asyncio:base_events.py:1833 Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7ee1ad8c41a0>
+ERROR    asyncio:base_events.py:1833 Unclosed connector
+connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x7ee1ad8b8dd0>, 7283.665523395)]']
+connector: <aiohttp.connector.TCPConnector object at 0x7ee1ad8c4830>
+=========================== short test summary info ============================
+FAILED api/tests/component/search/search_runs_unusual_metadata_keys_test.py::test_search_by_an_offered_metadata_key[user-agent]
+FAILED api/tests/component/search/search_runs_unusual_metadata_keys_test.py::test_search_by_an_offered_metadata_key[a key with a space]
+FAILED api/tests/component/search/search_runs_unusual_metadata_keys_test.py::test_search_by_an_offered_metadata_key[it's a key]
+FAILED api/tests/component/search/search_runs_unusual_metadata_keys_test.py::test_search_by_an_offered_metadata_key[back\\slash]
+4 failed, 1 passed in 8.49s

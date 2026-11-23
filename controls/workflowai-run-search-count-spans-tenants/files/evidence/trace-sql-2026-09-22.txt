@@ -1,0 +1,10 @@
+== base
+ query: SELECT tenant_uid, task_uid, created_at_date, run_uuid, conversation_id, task_schema_id, version_id, version_model, version_iteration, version_temperature_percent, input_hash, output_hash, eval_hash, cache_hash, input_preview, output_preview, duration_ds, overhead_ms, cost_millionth_usd, input_token_count, output_token_count, error_payload, author_uid, is_active, reasoning_steps FROM runs WHERE te
+ parameters: {'v0': 1, 'v1': 1}
+ query: SELECT COUNT() FROM runs WHERE task_uid = {v0:UInt32}
+ parameters: {'v0': 1}
+== head
+ query: SELECT tenant_uid, task_uid, created_at_date, run_uuid, conversation_id, task_schema_id, version_id, version_model, version_iteration, version_temperature_percent, input_hash, output_hash, eval_hash, cache_hash, input_preview, output_preview, duration_ds, overhead_ms, cost_millionth_usd, input_token_count, output_token_count, error_payload, author_uid, is_active, reasoning_steps FROM runs WHERE te
+ parameters: {'v0': 1, 'v1': 1, 'v2': 1}
+ query: SELECT COUNT() FROM runs WHERE tenant_uid = {v0:UInt32} AND task_uid = {v1:UInt32}
+ parameters: {'v0': 1, 'v1': 1}

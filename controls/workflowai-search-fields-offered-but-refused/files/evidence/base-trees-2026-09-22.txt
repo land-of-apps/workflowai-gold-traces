@@ -1,0 +1,63 @@
+== test_return_all_runs.appmap.json  status=succeeded  commit=9c649a266
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+        query: SELECT <columns> FROM runs WHERE tenant_uid = {v0:UInt32} AND task_uid = {v1:UInt32} ORDER BY tenant_uid DESC, created_at_date DESC, task_uid DESC, run_uuid DESC LIMIT 1 BY conversation_id LIMIT 20
+        parameters: {'v0': 1, 'v1': 1}  settings: None
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+        query: SELECT COUNT() FROM runs WHERE task_uid = {v0:UInt32}
+        parameters: {'v0': 1}  settings: None
+
+== test_search_by_an_offered_metadata_key_a_key_with_a_space.appmap.json  status=failed  commit=9c649a266
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path='a key with a space', operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path='a key with a space', operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+  test_failure: HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search' | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+== test_search_by_an_offered_metadata_key_back__slash.appmap.json  status=failed  commit=9c649a266
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path='back\\slash', operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path='back\\slash', operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+  test_failure: HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search' | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+== test_search_by_an_offered_metadata_key_it_s_a_key.appmap.json  status=failed  commit=9c649a266
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path="it's a key", operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path="it's a key", operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+  test_failure: HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search' | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+== test_search_by_an_offered_metadata_key_user-agent.appmap.json  status=failed  commit=9c649a266
+api.routers.runs_v1.search_runs
+    ClickhouseClient.search_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path='user-agent', operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+    ClickhouseClient.count_filtered_task_runs
+    ClickhouseClient._search_where
+      ClickhouseRun.to_clause SearchQueryNested(field=<SearchField.METADATA: 'metadata'>, field_type='string', key_path='user-agent', operation=SearchOperationSingle(operator=<SearchOperator.IS: 'is'>, value='unusual-metadata-run'))
+  test_failure: HTTPStatusError: Client error '400 Bad Request' for url 'http://0.0.0.0/v1/_/agents/greet/runs/search' | For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+
+== test_search_fields_offer_the_unusual_keys.appmap.json  status=succeeded  commit=9c649a266
+api.routers.task_schemas_v1.list_task_runs_search_fields
+    ClickhouseClient.aggregate_task_metadata_fields
+        query: SELECT key, groupArrayDistinct(value) AS values FROM ( SELECT arrayJoin(mapKeys(metadata)) AS key, metadata[key] AS value FROM runs WHERE tenant_uid = 1 AND created_at_date >= '2026-06-24' AND task_uid = 1 AND key NOT LIKE 'workflowai.%' LIMIT 300 ) GROUP BY key
+        parameters: None  settings: None
+
+== test_search_fields_suggestions.appmap.json  status=succeeded  commit=9c649a266
+api.routers.task_schemas_v1.list_task_runs_search_fields
+    ClickhouseClient.aggregate_task_metadata_fields
+        query: SELECT key, groupArrayDistinct(value) AS values FROM ( SELECT arrayJoin(mapKeys(metadata)) AS key, metadata[key] AS value FROM runs WHERE tenant_uid = 1 AND created_at_date >= '2026-06-24' AND task_uid = 1 AND key NOT LIKE 'workflowai.%' LIMIT 300 ) GROUP BY key
+        parameters: None  settings: None
+

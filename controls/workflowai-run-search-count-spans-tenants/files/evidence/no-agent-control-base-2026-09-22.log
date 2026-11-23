@@ -1,0 +1,169 @@
+The currently activated Python version 3.10.12 is not supported by the project (>=3.12,<3.13).
+Trying to find and use a compatible version. 
+Using python3 (3.12.14)
+/home/ubuntu/.cache/pypoetry/virtualenvs/workflowai-api-7vvzU8ym-py3.12/lib/python3.12/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_search_count_matches_the_callers_runs __________________
+
+test_client = <tests.component.common.IntegrationTestClient object at 0x7f68637b96d0>
+runs_shared_task_uid = 5
+
+    @pytest.mark.no_truncate
+    async def test_search_count_matches_the_callers_runs(test_client: IntegrationTestClient, runs_shared_task_uid: int):
+        response = await test_client.post("/v1/_/agents/greet/runs/search", json={})
+        assert len(response["items"]) == runs_shared_task_uid
+>       assert response["count"] == len(response["items"]), response["count"]
+E       AssertionError: 6
+E       assert 6 == 5
+E        +  where 5 = len([{'cost_usd': 0.055, 'created_at': '2026-09-22T16:26:17.218000Z', 'feedback_token': 'eyJ0IjoxLCJ1IjoxLCJyIjoiMDFhMGM5Z...MjUxNjFjMWI4N2JlIn0=.3G56QOoSoHFyw4oglCYoNm77qhRYaCgEVslMTCtXSDc=', 'id': '01a0c9f0-8102-7306-1c6f-25161c1b87be', ...}])
+
+api/tests/component/search/search_runs_count_two_tenants_test.py:67: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"message": "Successfully prepared provider", "provider_name": "openai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "azure_openai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "groq", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "google", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "amazon_bedrock", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "mistral_ai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "anthropic", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "google_gemini", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "fireworks", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "xai", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "openai_image", "index": 0}
+{"message": "Successfully prepared provider", "provider_name": "google_vertex_imagen", "index": 0}
+{"message": "Redis client is not available"}
+{"message": "--> 01a0c9f0-9df7-72b1-1d84-c89502802280 GET /_/organization/settings?"}
+{"message": "<-- GET /_/organization/settings 200"}
+{"message": "HTTP Request: GET http://0.0.0.0/_/organization/settings \"HTTP/1.1 200 OK\""}
+{"message": "--> 01a0c9f0-9e01-707b-79c3-22506a722c7b POST /_/agents?"}
+/home/ubuntu/work/wai-696-base/api/api/routers/tasks.py:278: DeprecationWarning: Use streamline_schema instead
+  input_schema = normalize_input_json_schema(self.input_schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-696-base/api/core/utils/schema_sanitation.py:154: DeprecationWarning: Use streamline_schema instead
+  schema = _add_missing_defs(schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-696-base/api/api/routers/tasks.py:279: DeprecationWarning: Use streamline_schema instead
+  output_schema = normalize_output_json_schema(self.output_schema)  # pyright: ignore[reportDeprecated]
+{"message": "Task with id already exists. Adding a schema from POST /tasks is deprecated", "task_id": "greet", "request": {"input_schema": {"type": "object", "properties": {"name": {"type": "string"}}}, "output_schema": {"type": "object", "properties": {"greeting": {"type": "string"}}}, "chat_messages": null, "create_first_iteration": false, "skip_generation": true, "name": "Greet", "task_id": null}}
+{"message": "Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: effde7cea49a4751a7b30ee2e17cd2af"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: ea925e5779284651a2ce344089248182"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 06a43e78830e4b0aa0e10b6d95aaa5a3"}
+{"message": "<-- POST /_/agents 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/_/agents \"HTTP/1.1 200 OK\""}
+{"message": "Organization not found, skipping credit addition"}
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log setup ------------------------------
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+INFO     LocalProviderFactory:local_provider_factory.py:79 Successfully prepared provider
+WARNING  core.utils.redis_cache:redis_cache.py:24 Redis client is not available
+INFO     api.main:utils.py:69 --> 01a0c9f0-9df7-72b1-1d84-c89502802280 GET /_/organization/settings?
+INFO     api.main:utils.py:122 <-- GET /_/organization/settings 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://0.0.0.0/_/organization/settings "HTTP/1.1 200 OK"
+INFO     api.main:utils.py:69 --> 01a0c9f0-9e01-707b-79c3-22506a722c7b POST /_/agents?
+WARNING  api.routers.tasks:tasks.py:310 Task with id already exists. Adding a schema from POST /tasks is deprecated
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: effde7cea49a4751a7b30ee2e17cd2af
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: ea925e5779284651a2ce344089248182
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 06a43e78830e4b0aa0e10b6d95aaa5a3
+INFO     api.main:utils.py:122 <-- POST /_/agents 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/_/agents "HTTP/1.1 200 OK"
+INFO     api.jobs.task_schema_created_jobs:task_schema_created_jobs.py:25 Organization not found, skipping credit addition
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9f0-9e20-7141-81ab-2a97c3b3981a POST /v1/_/agents/greet/runs/search?"}
+{"message": "<-- POST /v1/_/agents/greet/runs/search 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f0-9e20-7141-81ab-2a97c3b3981a POST /v1/_/agents/greet/runs/search?
+INFO     api.main:utils.py:122 <-- POST /v1/_/agents/greet/runs/search 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search "HTTP/1.1 200 OK"
+--------------------------- Captured stderr teardown ---------------------------
+/home/ubuntu/work/wai-696-base/api/conftest.py:634: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.1.
+  await client.close()
+_____________ test_filtered_search_count_matches_the_callers_runs ______________
+
+test_client = <tests.component.common.IntegrationTestClient object at 0x7f6862e197c0>
+runs_shared_task_uid = 5
+
+    @pytest.mark.no_truncate
+    async def test_filtered_search_count_matches_the_callers_runs(
+        test_client: IntegrationTestClient,
+        runs_shared_task_uid: int,
+    ):
+        response = await test_client.post(
+            "/v1/_/agents/greet/runs/search",
+            json={"field_queries": [{"field_name": "status", "operator": "is", "values": ["success"], "type": "string"}]},
+        )
+        assert response["items"], "the fixture has successful runs"
+>       assert response["count"] == len(response["items"]), response["count"]
+E       AssertionError: 5
+E       assert 5 == 4
+E        +  where 4 = len([{'cost_usd': 0.055, 'created_at': '2026-09-22T16:26:17.218000Z', 'feedback_token': 'eyJ0IjoxLCJ1IjoxLCJyIjoiMDFhMGM5Z...MjUxNjFjMWI4N2JlIn0=.3G56QOoSoHFyw4oglCYoNm77qhRYaCgEVslMTCtXSDc=', 'id': '01a0c9f0-8102-7306-1c6f-25161c1b87be', ...}])
+
+api/tests/component/search/search_runs_count_two_tenants_test.py:80: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+{"message": "--> 01a0c9f0-9e88-72e4-1b68-3022bcfbad65 GET /_/organization/settings?"}
+{"message": "<-- GET /_/organization/settings 200"}
+{"message": "HTTP Request: GET http://0.0.0.0/_/organization/settings \"HTTP/1.1 200 OK\""}
+{"message": "--> 01a0c9f0-9e94-7047-dc3b-72c851a04409 POST /_/agents?"}
+/home/ubuntu/work/wai-696-base/api/api/routers/tasks.py:278: DeprecationWarning: Use streamline_schema instead
+  input_schema = normalize_input_json_schema(self.input_schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-696-base/api/core/utils/schema_sanitation.py:154: DeprecationWarning: Use streamline_schema instead
+  schema = _add_missing_defs(schema)  # pyright: ignore[reportDeprecated]
+/home/ubuntu/work/wai-696-base/api/api/routers/tasks.py:279: DeprecationWarning: Use streamline_schema instead
+  output_schema = normalize_output_json_schema(self.output_schema)  # pyright: ignore[reportDeprecated]
+{"message": "Task with id already exists. Adding a schema from POST /tasks is deprecated", "task_id": "greet", "request": {"input_schema": {"type": "object", "properties": {"name": {"type": "string"}}}, "output_schema": {"type": "object", "properties": {"greeting": {"type": "string"}}}, "chat_messages": null, "create_first_iteration": false, "skip_generation": true, "name": "Greet", "task_id": null}}
+{"message": "Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: 02fb843ce5e74199982188ddf20c6ad2"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: ec22a9beead142dca175eafa3951fd33"}
+{"message": "Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 4ff8a06870064b0797451606c2055489"}
+{"message": "<-- POST /_/agents 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/_/agents \"HTTP/1.1 200 OK\""}
+{"message": "Organization not found, skipping credit addition"}
+{"message": "HTTP Request: POST https://amplitude-mock \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log setup ------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f0-9e88-72e4-1b68-3022bcfbad65 GET /_/organization/settings?
+INFO     api.main:utils.py:122 <-- GET /_/organization/settings 200
+INFO     httpx:_client.py:1740 HTTP Request: GET http://0.0.0.0/_/organization/settings "HTTP/1.1 200 OK"
+INFO     api.main:utils.py:69 --> 01a0c9f0-9e94-7047-dc3b-72c851a04409 POST /_/agents?
+WARNING  api.routers.tasks:tasks.py:310 Task with id already exists. Adding a schema from POST /tasks is deprecated
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:send_task_update_slack_notification with ID: 02fb843ce5e74199982188ddf20c6ad2
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:add_credits_for_first_task with ID: ec22a9beead142dca175eafa3951fd33
+INFO     taskiq.receiver.receiver:receiver.py:136 Executing task api.jobs.task_schema_created_jobs:run_task_schema_moderation with ID: 4ff8a06870064b0797451606c2055489
+INFO     api.main:utils.py:122 <-- POST /_/agents 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/_/agents "HTTP/1.1 200 OK"
+INFO     api.jobs.task_schema_created_jobs:task_schema_created_jobs.py:25 Organization not found, skipping credit addition
+INFO     httpx:_client.py:1740 HTTP Request: POST https://amplitude-mock "HTTP/1.1 200 OK"
+----------------------------- Captured stderr call -----------------------------
+{"message": "--> 01a0c9f0-9eab-7165-993d-0052b449efb7 POST /v1/_/agents/greet/runs/search?"}
+{"message": "<-- POST /v1/_/agents/greet/runs/search 200"}
+{"message": "HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search \"HTTP/1.1 200 OK\""}
+------------------------------ Captured log call -------------------------------
+INFO     api.main:utils.py:69 --> 01a0c9f0-9eab-7165-993d-0052b449efb7 POST /v1/_/agents/greet/runs/search?
+INFO     api.main:utils.py:122 <-- POST /v1/_/agents/greet/runs/search 200
+INFO     httpx:_client.py:1740 HTTP Request: POST http://0.0.0.0/v1/_/agents/greet/runs/search "HTTP/1.1 200 OK"
+--------------------------- Captured stderr teardown ---------------------------
+/home/ubuntu/work/wai-696-base/api/conftest.py:634: DeprecationWarning: Call to deprecated close. (Use aclose() instead) -- Deprecated since version 5.0.1.
+  await client.close()
+{"message": "Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f68dcf54dd0>"}
+{"message": "Unclosed connector\nconnections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x7f68dcf36570>, 6673.304339643)]']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f68dcf55490>"}
+---------------------------- Captured log teardown -----------------------------
+ERROR    asyncio:base_events.py:1833 Unclosed client session
+client_session: <aiohttp.client.ClientSession object at 0x7f68dcf54dd0>
+ERROR    asyncio:base_events.py:1833 Unclosed connector
+connections: ['[(<aiohttp.client_proto.ResponseHandler object at 0x7f68dcf36570>, 6673.304339643)]']
+connector: <aiohttp.connector.TCPConnector object at 0x7f68dcf55490>
+=========================== short test summary info ============================
+FAILED api/tests/component/search/search_runs_count_two_tenants_test.py::test_search_count_matches_the_callers_runs
+FAILED api/tests/component/search/search_runs_count_two_tenants_test.py::test_filtered_search_count_matches_the_callers_runs
+2 failed in 8.36s
