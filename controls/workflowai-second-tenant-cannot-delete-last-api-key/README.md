@@ -1,6 +1,37 @@
 # WorkflowAI: the second tenant to delete its last API key gets a 500
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+WorkflowAI keeps each organisation's API keys in a list on its MongoDB document, with a unique index on key ids. That index counted an empty list as the value 'null', so once one organisation deleted its only API key, every other organisation that tried to delete its last key got a 500 error. PR 548 replaces the index. **Resiliency, database, web requests.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `cec3b5c16`): the first organisation's delete succeeds; the second organisation's `$pull` is refused by the unique index (duplicate null) and the request fails with 500.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `23b5db69a`): the new index ignores empty lists, so both deletes succeed.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       WorkflowAI/WorkflowAI
     what it is     Hosted platform for building and running LLM agents: a FastAPI API over MongoDB
                    (organisations, tasks, runs), ClickHouse for run analytics, a Next.js client;

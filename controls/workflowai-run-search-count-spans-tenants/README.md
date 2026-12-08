@@ -1,6 +1,37 @@
 # WorkflowAI: the run-search count includes other tenants' runs
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+WorkflowAI stores every customer's AI runs in one ClickHouse database and filters by tenant. On BASE, the run search returned the right rows, but the total count beside them was computed without the tenant filter, so a customer's search reported a count that included other customers' runs. PR 696 adds the tenant to the count query. **Security, data isolation, database queries.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `62d2dc2fa`): the rows are fetched for the tenant, then `count_filtered_task_runs` builds a WHERE clause without the tenant. The test fails.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `2c8981522`): the same calls; the count's WHERE clause now starts with `tenant_uid = 1`.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       WorkflowAI/WorkflowAI
     what it is     Hosted platform for building and running LLM agents: a FastAPI API over MongoDB
                    (organisations, tasks), ClickHouse for runs and their search, a Next.js client;

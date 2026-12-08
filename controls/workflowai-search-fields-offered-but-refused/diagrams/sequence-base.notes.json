@@ -1,0 +1,86 @@
+{
+ "title": "Before PR 585 (BASE 9c649a266)",
+ "subtitle": "The offered key is refused before any query.",
+ "pageTitle": "Before PR 585 (BASE 9c649a266)",
+ "setup": false,
+ "notes": [
+  {
+   "end": "to_clause#1",
+   "kind": "error",
+   "lines": [
+    "400 Invalid nested field format"
+   ]
+  }
+ ],
+ "hide": [
+  "_default_type_mapper",
+  "_default_type_mapper#1",
+  "_determine_type",
+  "_determine_type#1",
+  "_determine_type#2",
+  "_find_tenant_for_org_id",
+  "_find_tenant_for_org_id#1",
+  "_find_tenant_for_user",
+  "_find_tenant_for_user#1",
+  "_get_key",
+  "_get_key#1",
+  "_operation_from_query",
+  "_operation_from_query#1",
+  "_process_field_query",
+  "_process_field_query#1",
+  "_search_where#2",
+  "analytics_service",
+  "analytics_service#1",
+  "count_filtered_task_runs",
+  "count_filtered_task_runs#1",
+  "error_response",
+  "error_response#1",
+  "find_tenant",
+  "find_tenant#1",
+  "from_jwt_part",
+  "from_jwt_part#1",
+  "heavy_fields",
+  "heavy_fields#1",
+  "is_api_key",
+  "is_api_key#1",
+  "search_runs#2",
+  "search_runs#3",
+  "search_runs#4",
+  "search_task_runs#1",
+  "select_in_search",
+  "select_in_search#1",
+  "shared_encryption",
+  "shared_encryption#1",
+  "storage_for_tenant",
+  "storage_for_tenant#1",
+  "storage_for_tenant#2",
+  "system_event_router",
+  "system_event_router#1",
+  "system_storage",
+  "system_storage#1",
+  "tenant_event_router",
+  "tenant_event_router#1",
+  "to_clause#2",
+  "to_domain",
+  "to_domain#1",
+  "verify",
+  "verify#1",
+  "verify_signature",
+  "verify_signature#1"
+ ],
+ "laneLabels": {
+  "package:api/routers": {
+   "sub": "runs_v1"
+  },
+  "package:core/storage/clickhouse/clickhouse_client": {
+   "sub": "ClickhouseClient"
+  },
+  "package:core/storage/clickhouse/models/runs": {
+   "sub": "ClickhouseRun"
+  },
+  "package:api/services/runs_search": {
+   "sub": "RunsSearchService"
+  }
+ },
+ "expand": []
+}

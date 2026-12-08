@@ -1,0 +1,105 @@
+{
+ "summary": "WorkflowAI's run search page suggests the metadata keys found on a customer's runs, such as `user-agent`. On BASE, searching by a suggested key that contains a dash, space, slash or quote was refused with '400 Invalid nested field format': the page offered fields the search could not handle. PR 585 quotes the key in the query. **Web requests, database queries, user-facing errors.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "Runs carry metadata like user-agent",
+    "sub": ""
+   },
+   {
+    "title": "The search page offers user-agent as a field",
+    "sub": "From the customer's own data",
+    "tone": "good"
+   },
+   {
+    "title": "The customer searches by it",
+    "sub": "to_clause builds the ClickHouse filter"
+   },
+   {
+    "title": "The key's dash fails a format check",
+    "sub": "400 Invalid nested field format",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What the page offers",
+   "value": "user-agent",
+   "sub": "A suggested search field",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "400 error",
+   "sub": "The suggested field is refused",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test 'search by an offered metadata key: user-agent' on BASE 9c649a266 and HEAD 0ab1d7822 (PR 585)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/test_search_by_an_offered_metadata_key_user-agent.appmap.json",
+   "caption": "**Before** (BASE `9c649a266`): `to_clause` rejects the key `user-agent` with `BadRequestError`; no query runs. The test fails.",
+   "notes": {
+    "keep": [
+     "search_runs#1",
+     "_nested_field_query#1",
+     "search_task_runs#2",
+     "_search_where#1",
+     "to_clause#1"
+    ],
+    "title": "Before PR 585 (BASE 9c649a266)",
+    "subtitle": "The offered key is refused before any query.",
+    "pageTitle": "Before PR 585 (BASE 9c649a266)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "to_clause#1",
+      "kind": "error",
+      "lines": [
+       "400 Invalid nested field format"
+      ]
+     }
+    ],
+    "hide": [
+     "search_runs#2",
+     "search_runs#3",
+     "search_runs#4"
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/test_search_by_an_offered_metadata_key_user-agent.appmap.json",
+   "caption": "**After** (HEAD `0ab1d7822`): `to_clause` builds `metadata['user-agent'] = \u2026` and the search returns the run.",
+   "notes": {
+    "keep": [
+     "search_runs#1",
+     "_nested_field_query#1",
+     "search_task_runs#2",
+     "_search_where#1",
+     "to_clause#1"
+    ],
+    "title": "After PR 585 (HEAD 0ab1d7822)",
+    "subtitle": "The key is quoted and the search runs.",
+    "pageTitle": "After PR 585 (HEAD 0ab1d7822)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "to_clause#1",
+      "kind": "ok",
+      "lines": [
+       "metadata['user-agent'] = \u2026: 1 result"
+      ]
+     }
+    ],
+    "hide": [
+     "search_runs#2",
+     "search_runs#3",
+     "search_runs#4"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "Organisation A deletes its only API key",
+   "sub": "Its key list is now empty: the index records null",
+   "tone": "good"
+  },
+  {
+   "title": "Organisation B deletes its only API key",
+   "sub": "delete_api_key_for_organization: $pull"
+  },
+  {
+   "title": "B's list would also be empty",
+   "sub": "A second null in a unique index",
+   "tone": "bad"
+  },
+  {
+   "title": "MongoDB refuses: duplicate key",
+   "sub": "The API answers 500",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What A sees",
+  "value": "Key deleted",
+  "sub": "200 OK",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "What B sees",
+  "value": "500 error",
+  "sub": "Cannot delete its last key",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test test_two_tenants_delete_their_last_api_key on BASE cec3b5c16 and HEAD 23b5db69a (PR 548)."
+}

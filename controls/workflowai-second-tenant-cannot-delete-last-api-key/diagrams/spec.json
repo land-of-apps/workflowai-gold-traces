@@ -1,0 +1,118 @@
+{
+ "summary": "WorkflowAI keeps each organisation's API keys in a list on its MongoDB document, with a unique index on key ids. That index counted an empty list as the value 'null', so once one organisation deleted its only API key, every other organisation that tried to delete its last key got a 500 error. PR 548 replaces the index. **Resiliency, database, web requests.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "Organisation A deletes its only API key",
+    "sub": "Its key list is now empty: the index records null",
+    "tone": "good"
+   },
+   {
+    "title": "Organisation B deletes its only API key",
+    "sub": "delete_api_key_for_organization: $pull"
+   },
+   {
+    "title": "B's list would also be empty",
+    "sub": "A second null in a unique index",
+    "tone": "bad"
+   },
+   {
+    "title": "MongoDB refuses: duplicate key",
+    "sub": "The API answers 500",
+    "tone": "bad"
+   }
+  ],
+  "looks": {
+   "title": "What A sees",
+   "value": "Key deleted",
+   "sub": "200 OK",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "What B sees",
+   "value": "500 error",
+   "sub": "Cannot delete its last key",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test test_two_tenants_delete_their_last_api_key on BASE cec3b5c16 and HEAD 23b5db69a (PR 548)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/test_two_tenants_delete_their_last_api_key.appmap.json",
+   "caption": "**Before** (BASE `cec3b5c16`): the first organisation's delete succeeds; the second organisation's `$pull` is refused by the unique index (duplicate null) and the request fails with 500.",
+   "notes": {
+    "keep": [
+     "delete_api_key#1",
+     "delete_key#1",
+     "delete_api_key_for_organization#1",
+     "delete_api_key#6",
+     "delete_key#2",
+     "delete_api_key_for_organization#2"
+    ],
+    "title": "Before PR 548 (BASE cec3b5c16)",
+    "subtitle": "The second organisation cannot delete its last key.",
+    "pageTitle": "Before PR 548 (BASE cec3b5c16)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "delete_api_key_for_organization#2",
+      "kind": "error",
+      "lines": [
+       "Duplicate key (null): 500"
+      ]
+     }
+    ],
+    "hide": [
+     "delete_api_key#2",
+     "delete_api_key#3",
+     "delete_api_key#4",
+     "delete_api_key#5",
+     "delete_api_key#7",
+     "delete_api_key#8",
+     "delete_api_key#9",
+     "delete_api_key#10"
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/test_two_tenants_delete_their_last_api_key.appmap.json",
+   "caption": "**After** (HEAD `23b5db69a`): the new index ignores empty lists, so both deletes succeed.",
+   "notes": {
+    "keep": [
+     "delete_api_key#1",
+     "delete_key#1",
+     "delete_api_key_for_organization#1",
+     "delete_api_key#6",
+     "delete_key#2",
+     "delete_api_key_for_organization#2"
+    ],
+    "title": "After PR 548 (HEAD 23b5db69a)",
+    "subtitle": "Both organisations delete their last key.",
+    "pageTitle": "After PR 548 (HEAD 23b5db69a)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "delete_api_key_for_organization#2",
+      "kind": "ok",
+      "lines": [
+       "Deleted"
+      ]
+     }
+    ],
+    "hide": [
+     "delete_api_key#2",
+     "delete_api_key#3",
+     "delete_api_key#4",
+     "delete_api_key#5",
+     "delete_api_key#7",
+     "delete_api_key#8",
+     "delete_api_key#9",
+     "delete_api_key#10"
+    ]
+   }
+  }
+ ]
+}

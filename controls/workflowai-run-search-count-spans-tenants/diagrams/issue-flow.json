@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "Tenant 1 searches its runs",
+   "sub": "POST \u2026/runs/search"
+  },
+  {
+   "title": "The rows are fetched with the tenant filter",
+   "sub": "WHERE tenant_uid = 1 AND task_uid = 1: 5 rows",
+   "tone": "good"
+  },
+  {
+   "title": "The total is counted separately",
+   "sub": "count_filtered_task_runs: the WHERE clause has no tenant",
+   "tone": "bad"
+  },
+  {
+   "title": "The page shows a total across all tenants",
+   "sub": ""
+  }
+ ],
+ "looks": {
+  "title": "What the customer sees",
+  "value": "5 runs listed",
+  "sub": "Their own runs",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "Count too high",
+  "sub": "Includes other customers' runs",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test test_search_count_matches_the_callers_runs on BASE 62d2dc2fa and HEAD 2c8981522 (PR 696)."
+}

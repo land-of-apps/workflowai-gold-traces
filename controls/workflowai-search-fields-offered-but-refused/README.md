@@ -1,6 +1,37 @@
 # WorkflowAI: the search page offers metadata keys the search refuses
 
-    track          control, known defect, HEAD is the fix; the review found it blind on BASE
+<!-- cover:start -->
+## At a glance
+
+WorkflowAI's run search page suggests the metadata keys found on a customer's runs, such as `user-agent`. On BASE, searching by a suggested key that contains a dash, space, slash or quote was refused with '400 Invalid nested field format': the page offered fields the search could not handle. PR 585 quotes the key in the query. **Web requests, database queries, user-facing errors.** Control case: the defect is on BASE and HEAD fixes it.
+
+![What goes wrong](diagrams/issue-flow.svg)
+
+## What the recordings show
+
+Every call, query and exception below is from the AppMap recordings committed in this folder. The boxes quote the source line behind each step. Drawn with the `appmap-diagram` skill from getappmap/skills; the notes behind them are in [`diagrams/`](diagrams/), so they can be drawn again.
+
+**Before** (BASE `9c649a266`): `to_clause` rejects the key `user-agent` with `BadRequestError`; no query runs. The test fails.
+
+![sequence-base](diagrams/sequence-base.png)
+
+**After** (HEAD `0ab1d7822`): `to_clause` builds `metadata['user-agent'] = …` and the search returns the run.
+
+![sequence-head](diagrams/sequence-head.png)
+
+## Reproduce it
+
+```sh
+./reproduce.sh            # rebuild both commits and compare the committed recordings
+RECORD=1 ./reproduce.sh   # also re-run the tests and re-record
+```
+
+Full requirements and steps: [Reproduce the review](#reproduce-the-review).
+
+---
+<!-- cover:end -->
+
+track          control, known defect, HEAD is the fix; the review found it blind on BASE
     upstream       WorkflowAI/WorkflowAI
     what it is     Hosted platform for building and running LLM agents: a FastAPI API over MongoDB
                    (organisations, tasks), ClickHouse for runs and their search, a Next.js client;

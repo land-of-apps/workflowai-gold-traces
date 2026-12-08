@@ -1,0 +1,36 @@
+{
+ "title": "What goes wrong on BASE",
+ "steps": [
+  {
+   "title": "Runs carry metadata like user-agent",
+   "sub": ""
+  },
+  {
+   "title": "The search page offers user-agent as a field",
+   "sub": "From the customer's own data",
+   "tone": "good"
+  },
+  {
+   "title": "The customer searches by it",
+   "sub": "to_clause builds the ClickHouse filter"
+  },
+  {
+   "title": "The key's dash fails a format check",
+   "sub": "400 Invalid nested field format",
+   "tone": "bad"
+  }
+ ],
+ "looks": {
+  "title": "What the page offers",
+  "value": "user-agent",
+  "sub": "A suggested search field",
+  "tone": "good"
+ },
+ "actual": {
+  "title": "Actual outcome",
+  "value": "400 error",
+  "sub": "The suggested field is refused",
+  "tone": "bad"
+ },
+ "caption": "From the recorded test 'search by an offered metadata key: user-agent' on BASE 9c649a266 and HEAD 0ab1d7822 (PR 585)."
+}

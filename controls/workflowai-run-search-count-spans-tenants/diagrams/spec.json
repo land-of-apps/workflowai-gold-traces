@@ -1,0 +1,105 @@
+{
+ "summary": "WorkflowAI stores every customer's AI runs in one ClickHouse database and filters by tenant. On BASE, the run search returned the right rows, but the total count beside them was computed without the tenant filter, so a customer's search reported a count that included other customers' runs. PR 696 adds the tenant to the count query. **Security, data isolation, database queries.** Control case: the defect is on BASE and HEAD fixes it.",
+ "flow": {
+  "title": "What goes wrong on BASE",
+  "steps": [
+   {
+    "title": "Tenant 1 searches its runs",
+    "sub": "POST \u2026/runs/search"
+   },
+   {
+    "title": "The rows are fetched with the tenant filter",
+    "sub": "WHERE tenant_uid = 1 AND task_uid = 1: 5 rows",
+    "tone": "good"
+   },
+   {
+    "title": "The total is counted separately",
+    "sub": "count_filtered_task_runs: the WHERE clause has no tenant",
+    "tone": "bad"
+   },
+   {
+    "title": "The page shows a total across all tenants",
+    "sub": ""
+   }
+  ],
+  "looks": {
+   "title": "What the customer sees",
+   "value": "5 runs listed",
+   "sub": "Their own runs",
+   "tone": "good"
+  },
+  "actual": {
+   "title": "Actual outcome",
+   "value": "Count too high",
+   "sub": "Includes other customers' runs",
+   "tone": "bad"
+  },
+  "caption": "From the recorded test test_search_count_matches_the_callers_runs on BASE 62d2dc2fa and HEAD 2c8981522 (PR 696)."
+ },
+ "diagrams": [
+  {
+   "name": "sequence-base",
+   "trace": "files/traces/base/test_search_count_matches_the_callers_runs.appmap.json",
+   "caption": "**Before** (BASE `62d2dc2fa`): the rows are fetched for the tenant, then `count_filtered_task_runs` builds a WHERE clause without the tenant. The test fails.",
+   "notes": {
+    "keep": [
+     "search_runs#1",
+     "search_task_runs#2",
+     "_search_where#1",
+     "count_filtered_task_runs#1",
+     "_search_where#2"
+    ],
+    "title": "Before PR 696 (BASE 62d2dc2fa)",
+    "subtitle": "The count query has no tenant filter.",
+    "pageTitle": "Before PR 696 (BASE 62d2dc2fa)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "count_filtered_task_runs#1",
+      "kind": "error",
+      "lines": [
+       "Counts every tenant's runs"
+      ]
+     }
+    ],
+    "hide": [
+     "search_runs#2",
+     "search_runs#3",
+     "search_runs#4"
+    ]
+   }
+  },
+  {
+   "name": "sequence-head",
+   "trace": "files/traces/head/test_search_count_matches_the_callers_runs.appmap.json",
+   "caption": "**After** (HEAD `2c8981522`): the same calls; the count's WHERE clause now starts with `tenant_uid = 1`.",
+   "notes": {
+    "keep": [
+     "search_runs#1",
+     "search_task_runs#2",
+     "_search_where#1",
+     "count_filtered_task_runs#1",
+     "_search_where#2"
+    ],
+    "title": "After PR 696 (HEAD 2c8981522)",
+    "subtitle": "The count is limited to the caller's tenant.",
+    "pageTitle": "After PR 696 (HEAD 2c8981522)",
+    "setup": false,
+    "notes": [
+     {
+      "end": "count_filtered_task_runs#1",
+      "kind": "ok",
+      "lines": [
+       "Counts the caller's runs only"
+      ]
+     }
+    ],
+    "hide": [
+     "search_runs#2",
+     "search_runs#3",
+     "search_runs#4"
+    ]
+   }
+  }
+ ]
+}
